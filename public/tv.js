@@ -33,8 +33,8 @@ async function main() {
     if (ws.readyState === 1)
       ws.send(JSON.stringify({ ...data, turn: state.turn }))
   }
-  for (const type of ['still', 'sound', 'music'])
-    el(type).onclick = () => send({ type })
+  el('solo').onclick = () => send({ type: 'players', count: 1 })
+  el('duel').onclick = () => send({ type: 'players', count: 2 })
   let struck = false,
     skin = 'galaxy',
     slow = 0
@@ -63,7 +63,11 @@ async function main() {
   })
   ws.onclose = () => {
     status.textContent = 'Koneksi terputus • Muat ulang TV'
-    el('pair').hidden = el('local').hidden = el('linked').hidden = true
+    el('modes').hidden =
+      el('pair').hidden =
+      el('local').hidden =
+      el('linked').hidden =
+        true
   }
   ws.onmessage = ({ data }) => {
     const m = JSON.parse(data)
@@ -89,10 +93,17 @@ async function main() {
         state = m
         aim = m.aim
         el('aim').value = aim * 100
+        el('modes').hidden = !!m.game
+        el('solo').setAttribute('aria-pressed', String(!m.duel))
+        el('duel').setAttribute('aria-pressed', String(m.duel))
+        el('solo').disabled = el('duel').disabled =
+          m.busy || m.players.length === 2
         el('local').hidden = m.connected
         el('pair').hidden = m.connected && !(m.duel && m.players.length === 1)
         el('pair').querySelector('b').textContent = m.duel
-          ? 'P2, pindai di sini'
+          ? m.players.length
+            ? 'P2, pindai di sini'
+            : 'Pindai dengan 2 HP'
           : 'Pindai untuk main'
         el('linked').textContent = m.game
           ? m.game.over
@@ -109,9 +120,6 @@ async function main() {
               ? 'Menunggu P2'
               : 'Duel siap · Mulai dari HP'
             : '● HP terhubung'
-        el('still').textContent = m.still ? 'Kamera tetap' : 'Ikuti bola'
-        el('sound').textContent = m.sound ? 'Suara aktif' : 'Senyap'
-        el('music').textContent = m.music ? 'Musik aktif' : 'Musik mati'
         document.body.classList.toggle('still', m.still)
         el('burst').hidden = !(m.celebrating && m.result?.mark)
         el('lights').hidden = el('burst').hidden || m.still
@@ -149,6 +157,12 @@ async function main() {
                   ? 'Bidik lalu lempar'
                   : 'Latihan bebas'
         if (m.game || m.recover) status.textContent = title(m)
+        else if (m.duel && !m.busy)
+          status.textContent = [
+            'Duel · Hubungkan 2 HP',
+            'Duel · Menunggu P2',
+            'Duel · Mulai dari HP P1',
+          ][m.players.length]
         break
       }
       case 'aim':

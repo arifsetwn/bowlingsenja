@@ -200,6 +200,15 @@ function handle(r, s, m) {
       r.players[i].name = m.name.trim().slice(0, 10) || 'P' + (i + 1)
       return sync(r)
     }
+    if (
+      m.type === 'players' &&
+      s === r.tv &&
+      r.players.length < 2 &&
+      [1, 2].includes(m.count)
+    ) {
+      r.duel = m.count === 2
+      return sync(r)
+    }
     if (m.type === 'duel' && i === 0 && r.players.length === 1) {
       r.duel = !r.duel
       return sync(r)

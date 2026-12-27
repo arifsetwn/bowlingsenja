@@ -4,7 +4,10 @@
     name="viewport"
     content="width=device-width,initial-scale=1"
   />
-  <link rel="icon" href="data:," /><title>Bowling Senja • Arena</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <title>Bowling Senja • Arena</title>
   <script src="quality.js"></script>
   <link rel="stylesheet" href="style.css" />
   <script type="importmap">
@@ -23,14 +26,13 @@
     <div id="board" hidden></div>
     <div id="lights" hidden></div>
     <div id="burst" hidden></div>
-    <div id="settings">
-      <button id="unlock">OK di TV untuk audio</button>
-      <button id="still">Ikuti bola</button><button id="sound">Suara</button
-      ><button id="music">Musik</button>
-    </div>
+    <button id="unlock">OK di TV untuk audio</button>
     <header>
       <div class="mark">BOWLING <em>SENJA</em></div>
-      <div class="tag">LINTASAN 01</div>
+      <div id="modes" role="group" aria-label="Jumlah pemain" hidden>
+        <button id="solo" aria-pressed="true">1 Pemain</button>
+        <button id="duel" aria-pressed="false">2 Pemain</button>
+      </div>
     </header>
     <aside id="pair" hidden>
       <b>Pindai untuk main</b><img id="qr" alt="QR sambungan HP" /><small

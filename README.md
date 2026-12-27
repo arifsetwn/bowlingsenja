@@ -8,8 +8,8 @@ Bowling arcade untuk satu TV dan satu atau dua HP. TV menampilkan Arena Senja da
 
 ## Bermain
 
-1. Pindai QR di TV. Di HP, isi nama jika ingin dan pilih usapan atau ayunan. Latihan bebas tersedia sebelum pertandingan.
-2. Tekan **Mulai Solo**, atau pilih **Duel** lalu pindai QR yang sama dengan HP kedua. Setelah P2 masuk, P1 menekan **Mulai duel**. Permainan dimulai setelah tiga detik.
+1. Pilih **1 Pemain** atau **2 Pemain** di TV dengan tombol arah dan OK. Pindai QR di TV. Di HP, isi nama jika ingin dan pilih usapan atau ayunan. Latihan bebas tersedia sebelum pertandingan.
+2. Untuk satu pemain, tekan **Mulai Solo**. Jika memilih dua pemain, pindai QR yang sama dengan HP kedua. P1 juga bisa memilih **Duel** dari HP. Setelah P2 masuk, P1 menekan **Mulai duel**. Permainan dimulai setelah tiga detik.
 3. Setiap pemain menyelesaikan satu frame sebelum pemain berikutnya maju. X menandakan strike, / menandakan spare. Total hanya memasukkan frame yang bonusnya sudah diketahui. Pada frame kelima, strike memberi dua bola tambahan dan spare memberi satu.
 4. Tekan **Jeda** untuk mengatur kontrol, melanjutkan atau kembali ke lobi. Pilih **Kamera tetap** untuk mengurangi gerakan. Jika audio terkunci, tekan OK di TV atau klik petunjuk audio satu kali. Musik dan efek dapat dikendalikan dari HP atau TV.
 5. Setelah lima frame, pilih **Main lagi**. Dalam duel kedua HP harus menyetujui dan pemain pembuka berganti. Rekor solo bertahan selama ruang TV aktif.
@@ -20,7 +20,7 @@ Jika koneksi putus, kembali ke **tab yang sama** sebelum 60 detik. Saat HP terpu
 
 Gunakan Node.js 22. Dari direktori proyek jalankan `npm ci` lalu `npm run dev`. Buka http://localhost:5173 di komputer atau alamat IP komputer pada port 5173 di TV. Gunakan browser yang mendukung WebGL 2, modul ES, import map dan WebAssembly.
 
-- Hubungkan HP ke jaringan yang sama. Pindai QR pada TV atau buka alamat di bawah QR dan masukkan enam digit kode. Kode hanya berlaku selama halaman TV terbuka. Pilih Duel di HP pertama untuk membuka tempat bagi HP kedua.
+- Hubungkan HP ke jaringan yang sama. Pindai QR pada TV atau buka alamat di bawah QR dan masukkan enam digit kode. Kode hanya berlaku selama halaman TV terbuka. Pilih **2 Pemain** di TV atau **Duel** di HP pertama untuk membuka tempat bagi HP kedua.
 - Geser ibu jari ke kiri atau kanan dari mana saja di [area bidik biru](docs/controller.png). Angkat jari untuk mempertahankan arah, lalu geser lagi jika perlu. Lihat titik putih di lintasan TV. Usap bidang jingga ke atas untuk melempar. Usapan cepat menghasilkan tenaga lebih besar. Tekan **Tengah** untuk meluruskan arah.
 - Pilih **Ayunan** pada koneksi HTTPS. Izinkan sensor, tahan bidang kalibrasi, ayunkan HP pendek ke depan, lalu lepas jari sambil tetap menggenggam HP. Kalibrasi tidak melempar bola. Ulangi gerakan untuk melempar. Jika sensor tidak terbaca dua kali, kontrol kembali ke usapan.
 - Pin yang masih berdiri tetap di tempatnya. Dalam latihan, tekan **Atur ulang pin** untuk memulai susunan baru. Saat HP belum tersambung, gunakan pengatur arah dan tenaga di layar TV.

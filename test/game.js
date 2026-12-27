@@ -24,10 +24,47 @@ try {
   tv.on('pageerror', (e) => errors.push(e.message))
   await tv.goto(base + '/?stats')
   await tv.waitForSelector('#code:not(:empty)')
+  assert.equal(await tv.locator('#still, #sound, #music').count(), 0)
+  for (const file of [
+    'favicon.ico',
+    'favicon.svg',
+    'favicon.png',
+    'apple-touch-icon.png',
+  ]) {
+    const asset = await tv.request.get(base + '/' + file)
+    assert.equal(asset.status(), 200)
+    assert.match(asset.headers()['content-type'], /^image\//)
+  }
+  const qr = await tv.locator('#qr').getAttribute('src')
+  await tv.waitForSelector('#solo[aria-pressed=true]')
+  await tv.keyboard.press('ArrowRight')
+  await tv.keyboard.press('ArrowRight')
+  await tv.keyboard.press('Enter')
+  await tv.getByText('Pindai dengan 2 HP').waitFor()
+  await tv.click('#solo')
+  await tv.waitForSelector('#solo[aria-pressed=true]')
+  await tv.click('#duel')
+  await tv.waitForSelector('#duel[aria-pressed=true]')
+  await tv.screenshot({ path: '/tmp/bowling-lobby.png' })
   const a = await page()
+  await tv.getByText('P2, pindai di sini').waitFor()
+  assert.equal(await tv.locator('#qr').getAttribute('src'), qr)
+  for (const p of [a, tv])
+    assert.equal(
+      await p
+        .locator('link[rel=icon][type="image/svg+xml"]')
+        .getAttribute('href'),
+      '/favicon.svg',
+    )
+  await a.waitForSelector('#options')
+  assert.deepEqual(await a.locator('#options button').allTextContents(), [
+    'Ikuti bola',
+    'Suara aktif',
+    'Musik aktif',
+  ])
   await a.fill('#name', 'Rani')
   await a.locator('#name').blur()
-  await a.click('#duel')
+  await a.getByText('Tunggu P2').waitFor()
   const b = await page()
   await b.waitForSelector('#menu')
   const c = await page()
@@ -40,7 +77,7 @@ try {
   await a.click('#pause')
   await a.click('#still')
   await a.click('#music')
-  await tv.getByText('Kamera tetap').waitFor()
+  await tv.waitForSelector('body.still', { state: 'attached' })
   await a.reload()
   await a.waitForSelector('#pad')
   for (const width of [3840, 1920, 1280]) {
@@ -50,8 +87,8 @@ try {
     assert.ok(Number(metrics.match(/(\d+) calls/)[1]) <= 60)
     assert.ok(Number(metrics.match(/(\d+) tris/)[1]) <= 100000)
     const overlap = await tv.evaluate(() => {
-      const boxes = ['board', 'settings', 'status', 'pins', 'linked'].map(
-        (id) => document.getElementById(id).getBoundingClientRect(),
+      const boxes = ['board', 'unlock', 'status', 'pins', 'linked'].map((id) =>
+        document.getElementById(id).getBoundingClientRect(),
       )
       return boxes.some(
         (b, i) =>

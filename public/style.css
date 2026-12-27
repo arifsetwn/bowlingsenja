@@ -92,13 +92,36 @@ header {
 em {
   color: #ffce63;
 }
-.tag,
 small {
   font-size: 0.78em;
   letter-spacing: 0.14em;
 }
-.tag {
-  margin-top: 0.6em;
+#modes {
+  display: flex;
+  margin-top: 1.4vw;
+  background: #191430ed;
+  padding: 0.3vw;
+  border-radius: 1.15vw;
+  border: 1px solid #ffffff40;
+  gap: 0.25vw;
+}
+#modes button {
+  flex: 1;
+  font-size: 1.55vw;
+  padding: 0.55em 0.45em;
+  color: white;
+  background: transparent;
+  border-radius: 0.9vw;
+  white-space: nowrap;
+}
+#modes button[aria-pressed='true'] {
+  background: #ffcb63;
+  color: #2d1732;
+  opacity: 1;
+}
+#modes button:focus-visible {
+  outline: 0.24vw solid #74fff4;
+  outline-offset: 0.1vw;
 }
 #pins {
   top: 5%;
@@ -337,22 +360,20 @@ main {
   filter: drop-shadow(0 6px 10px #31152d70);
   pointer-events: none;
 }
-#settings {
+#unlock {
   position: absolute;
   right: 5%;
   top: 23%;
-  display: flex;
-  gap: 0.25em;
+  white-space: nowrap;
   font-size: 1.15vw;
 }
-#settings button,
+#unlock,
 #options button {
   background: #1a1437ed;
   color: white;
   padding: 0.55em 0.75em;
   border: 1px solid #fff4;
 }
-#settings button:focus-visible,
 button:focus-visible {
   outline: 4px solid #8affff;
 }
@@ -506,11 +527,7 @@ button:focus-visible {
     url(sky.jpg) center top/auto 34vh no-repeat,
     #131027;
 }
-#settings #unlock {
-  position: absolute;
-  right: 0;
-  top: 115%;
-  white-space: nowrap;
+#unlock {
   color: #ffdf8c;
 }
 #map {
