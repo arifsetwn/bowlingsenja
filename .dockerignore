@@ -1,0 +1,10 @@
+**
+!Dockerfile
+!package.json
+!package-lock.json
+!server.js
+!match.js
+!public/
+!public/**
+!test/
+!test/*.test.js

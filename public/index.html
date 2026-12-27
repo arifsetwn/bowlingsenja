@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <link rel="icon" href="data:," /><title>Bowling Senja • Arena</title>
+  <script src="quality.js"></script>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/three/three.module.min.js",
+        "@dimforge/rapier3d-compat": "/rapier.js"
+      }
+    }
+  </script>
+  <body class="tv">
+    <div id="sky"></div>
+    <div id="fx"></div>
+    <div id="cat" aria-label="Miko"><div id="line" hidden></div></div>
+    <div id="badge" hidden></div>
+    <div id="board" hidden></div>
+    <div id="lights" hidden></div>
+    <div id="burst" hidden></div>
+    <div id="settings">
+      <button id="unlock">OK di TV untuk audio</button>
+      <button id="still">Ikuti bola</button><button id="sound">Suara</button
+      ><button id="music">Musik</button>
+    </div>
+    <header>
+      <div class="mark">BOWLING <em>SENJA</em></div>
+      <div class="tag">LINTASAN 01</div>
+    </header>
+    <aside id="pair" hidden>
+      <b>Pindai untuk main</b><img id="qr" alt="QR sambungan HP" /><small
+        id="address"
+      ></small
+      ><strong id="code"></strong>
+    </aside>
+    <div id="pins">
+      <small>SISA PIN</small><b id="left">10</b>
+      <div id="map"></div>
+    </div>
+    <div id="status">Menyiapkan arena…</div>
+    <footer>
+      <div id="local">
+        <label
+          >Arah
+          <input type="range" min="-100" max="100" value="0" id="aim" /></label
+        ><label
+          >Tenaga
+          <input type="range" min="0" max="100" value="65" id="power" /></label
+        ><button id="roll">Lempar</button
+        ><button class="alt" id="reset">Atur ulang</button>
+      </div>
+      <div id="linked" hidden>● HP terhubung</div>
+    </footer>
+    <output id="metrics" hidden></output>
+    <script type="module" src="tv.js"></script>
+  </body>
+</html>

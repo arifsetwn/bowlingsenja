@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="id">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Uji ruang keluarga • Bowling Senja</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      padding: 1.5rem;
+      max-width: 940px;
+      color: #faf8ff;
+      background: #18152b;
+      font: 16px/1.5 system-ui;
+    }
+    h1 {
+      font-size: clamp(26px, 5vw, 44px);
+      margin: 0;
+    }
+    h2 {
+      font-size: 21px;
+      color: #ffce75;
+      margin: 1.2em 0 0.4em;
+    }
+    input,
+    select,
+    textarea,
+    button,
+    a {
+      font: inherit;
+      border-radius: 8px;
+      padding: 0.6em;
+      border: 1px solid #736b91;
+      color: inherit;
+      background: #28213e;
+      min-width: 0;
+    }
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 75px;
+    }
+    input,
+    select {
+      width: 100%;
+    }
+    fieldset {
+      border: 0;
+      padding: 0;
+      margin: 0.6rem 0;
+      display: grid;
+      grid-template-columns: 2.1em 1fr 1fr 1fr;
+      align-items: end;
+      gap: 0.5em;
+    }
+    label {
+      font-size: 0.9rem;
+    }
+    p {
+      color: #d6cfe3;
+    }
+    output {
+      display: block;
+      background: #2a2442;
+      color: #99f1da;
+      padding: 1em;
+      border-radius: 12px;
+      white-space: pre-line;
+    }
+    button,
+    a {
+      display: inline-block;
+      cursor: pointer;
+      margin: 0.8em 0;
+    }
+    button {
+      background: #ffce75;
+      color: #191329;
+      font-weight: 700;
+    }
+    small {
+      color: #bcb4da;
+    }
+    #rows {
+      overflow: auto;
+    }
+    #rows fieldset {
+      min-width: 320px;
+    }
+    a {
+      text-decoration: none;
+    }
+    summary {
+      cursor: pointer;
+    }
+    details {
+      margin-top: 1em;
+    }
+  </style>
+  <h1>Uji ruang keluarga</h1>
+  <p>Bowling Senja · Fase 7</p>
+  <form id="form">
+    <label
+      >Catatan perangkat dan jaringan<textarea
+        name="setup"
+        placeholder="Model TV, RAM, browser, HP, versi OS, Wi-Fi, tanggal"
+      ></textarea>
+    </label>
+    <h2>01 · Sepuluh pemain baru</h2>
+    <p>
+      Mulai stopwatch saat QR terlihat. Catat detik hingga lemparan pertama.
+      Pilih “Dibantu” juga jika pemain gagal. Dari jarak 3 meter, minta pemain
+      menyebutkan giliran, skor, dan sisa pin. Pilih “Benar” hanya jika
+      ketiganya tepat.
+    </p>
+    <div id="rows"></div>
+    <h2>02 · Durasi dan latensi</h2>
+    <p>
+      Masukkan angka dipisahkan spasi. Catat durasi mulai hingga hasil, tanpa
+      jeda. Untuk latensi, rekam jari dan TV bersama. Hitung selisih bingkai ×
+      1.000 ÷ fps rekaman. Ambil minimal 20 sampel.
+    </p>
+    <label>Solo (detik)<input name="solo" placeholder="120 145 183" /></label>
+    <label>Duel (detik)<input name="duel" placeholder="260 307 381" /></label>
+    <label
+      >Latensi (ms)<textarea
+        name="latency"
+        placeholder="83 92 116 …"
+      ></textarea>
+    </label>
+    <h2>03 · TV RAM 2 GB</h2>
+    <p>
+      Di TV, buka alamat permainan dengan tambahan <b>/?uji</b>. Biarkan tab
+      tetap aktif selama 11 pertandingan. Salin hasil yang tampil. Jika perlu
+      mengulang, buka tab baru.
+    </p>
+    <label
+      >Catatan TV<textarea
+        name="render"
+        placeholder="Resolusi, p50, p95, geometri, tekstur, heap JS, memori perangkat, koneksi, gangguan"
+      ></textarea>
+    </label>
+    <h2>Ringkasan uji pemain</h2>
+    <output id="report"></output>
+    <button type="button" id="download">Unduh hasil JSON</button>
+    <a href="/?uji" target="_blank" rel="noopener">Buka uji otomatis</a>
+    <p id="save"></p>
+  </form>
+  <script type="module" src="uji.js"></script>
+</html>

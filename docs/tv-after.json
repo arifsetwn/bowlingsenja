@@ -1,0 +1,30 @@
+{
+  "browser": "159.0.8154.113",
+  "msaa": 0,
+  "imageBytes": 288108,
+  "before": {
+    "impacts": 0,
+    "samples": 0,
+    "p50": null,
+    "p95": null,
+    "width": 960,
+    "height": 540,
+    "calls": 12,
+    "triangles": 5332,
+    "geometries": 9,
+    "textures": 5
+  },
+  "after": {
+    "impacts": 3,
+    "samples": 50,
+    "p50": 33.3,
+    "p95": 33.4,
+    "width": 960,
+    "height": 540,
+    "calls": 12,
+    "triangles": 5332,
+    "geometries": 10,
+    "textures": 5
+  },
+  "errors": []
+}

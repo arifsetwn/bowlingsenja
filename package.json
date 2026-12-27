@@ -1,0 +1,31 @@
+{
+  "name": "bowling-senja",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "test": "node --test test/*.test.js",
+    "e2e": "node test/browser.js",
+    "game": "node test/game.js",
+    "duel": "node test/duel.js",
+    "solo": "node test/solo.js",
+    "endurance": "node test/endurance.js",
+    "field": "node test/field.js",
+    "fun": "node test/fun.js",
+    "tv": "node test/tv.js"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.12.0",
+    "express": "^5.3.0",
+    "qrcode": "^1.5.4",
+    "three": "^0.179.1",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "jsqr": "^1.4.0",
+    "playwright": "^1.66.1",
+    "pngjs": "^7.0.0",
+    "prettier": "^3.10.3"
+  }
+}

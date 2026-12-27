@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+  <meta name="viewport" content="width=device-width,initial-scale=1" /><meta
+    charset="utf-8"
+  />
+  <link rel="icon" href="data:," /><title>Bowling Senja • HP</title
+  ><link rel="stylesheet" href="style.css" />
+  <body class="phone">
+    <main>
+      <div class="mark">BOWLING <em>SENJA</em></div>
+      <p id="info" role="status">Menghubungkan…</p>
+      <form hidden id="join">
+        <input
+          id="code"
+          inputmode="numeric"
+          placeholder="Kode ruang"
+          required
+          pattern="[0-9]{6}"
+          maxlength="6"
+        /><button>Masuk</button>
+      </form>
+      <section hidden id="menu">
+        <div id="lobby">
+          <div class="row">
+            <button id="fun" class="alt">Klasik</button
+            ><select id="ball" aria-label="Pilih bola"></select>
+          </div>
+          <p id="ability"></p>
+          <input
+            id="name"
+            maxlength="10"
+            placeholder="Nama panggilan"
+            aria-label="Nama panggilan"
+          />
+          <div class="row">
+            <button id="start">Mulai Solo</button
+            ><button id="duel" class="alt">Duel</button>
+          </div>
+        </div>
+        <div id="scores"></div>
+        <div class="row">
+          <button id="pause">Jeda</button><button id="again">Main lagi</button
+          ><button id="back" class="alt">Ke lobi</button>
+        </div>
+      </section>
+      <section hidden id="controls">
+        <div class="row">
+          <button id="touch">Usapan</button
+          ><button class="alt" id="motion">Ayunan</button>
+        </div>
+        <p id="hint"></p>
+        <label for="aim">Geser untuk membidik</label>
+        <input type="range" id="aim" min="-100" max="100" value="0" />
+        <button id="super" hidden>SUPER</button
+        ><button id="pad">↑ Usap ke atas</button>
+        <div class="row">
+          <button class="alt" id="center">Tengah</button
+          ><button class="alt" id="reset">Atur ulang pin</button>
+        </div>
+        <p id="warn">
+          Genggam HP erat. Beri ruang di sekitar. Lepaskan jari, tetap pegang
+          HP.
+        </p>
+      </section>
+      <div hidden id="options" class="row">
+        <button id="still"></button><button id="sound"></button
+        ><button id="music"></button>
+      </div>
+    </main>
+    <script type="module" src="hp.js"></script>
+  </body>
+</html>
