@@ -238,9 +238,90 @@ main {
 #pad:active {
   background: #70f2d8;
 }
+.aim-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(70px, 20%, 90px);
+  gap: 9px;
+  margin: 0 0 10px;
+}
+.aim-row button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #bafaf4;
+  background: #20314c;
+  border: 1px solid #4e848f;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
 .phone #aim {
+  cursor: ew-resize;
   touch-action: none;
-  margin: 0;
+  padding: 6px 0 9px;
+  background:
+    radial-gradient(#8bd9de1f 1px, transparent 1.5px) 0 0/13px 13px,
+    linear-gradient(125deg, #1d3550, #1a2943);
+}
+#aim svg {
+  height: clamp(54px, 8svh, 80px);
+  width: 100%;
+  color: #79fff0;
+  pointer-events: none;
+}
+#aim g {
+  transform-origin: 118px 57px;
+}
+#aim.tracking {
+  background-color: #295566;
+  box-shadow: inset 0 0 0 2px #76fff1;
+  transform: none;
+}
+#center svg {
+  width: 30px;
+  color: #82f4ef;
+}
+.phone #center {
+  font-size: 14px;
+  background: #242039;
+  border-color: #625584;
+}
+.phone #info {
+  margin: 0.55em auto;
+}
+.phone #hint,
+.phone #warn {
+  font-size: 14px;
+  margin: 0.6em auto;
+}
+.phone #reset {
+  min-height: 42px;
+}
+.phone #pad {
+  margin-bottom: 8px;
+}
+@media (max-height: 740px) {
+  .phone main {
+    padding-top: 10px;
+  }
+  .phone #info,
+  .phone #hint,
+  .phone #scores {
+    margin: 0.35em auto;
+  }
+  .phone .mark {
+    font-size: 22px;
+  }
+  .phone #menu {
+    margin-bottom: 7px;
+  }
+  .phone #controls #pad {
+    height: 145px;
+  }
 }
 #sky {
   background:

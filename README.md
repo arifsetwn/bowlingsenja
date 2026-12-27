@@ -21,7 +21,7 @@ Jika koneksi putus, kembali ke **tab yang sama** sebelum 60 detik. Saat HP terpu
 Gunakan Node.js 22. Dari direktori proyek jalankan `npm ci` lalu `npm run dev`. Buka http://localhost:5173 di komputer atau alamat IP komputer pada port 5173 di TV. Gunakan browser yang mendukung WebGL 2, modul ES, import map dan WebAssembly.
 
 - Hubungkan HP ke jaringan yang sama. Pindai QR pada TV atau buka alamat di bawah QR dan masukkan enam digit kode. Kode hanya berlaku selama halaman TV terbuka. Pilih Duel di HP pertama untuk membuka tempat bagi HP kedua.
-- Geser pengatur arah dan lihat titik putih di lintasan. Usap bidang jingga ke atas untuk melempar. Usapan cepat menghasilkan tenaga lebih besar. Tekan **Tengah** untuk meluruskan arah.
+- Geser ibu jari ke kiri atau kanan dari mana saja di [area bidik biru](docs/controller.png). Angkat jari untuk mempertahankan arah, lalu geser lagi jika perlu. Lihat titik putih di lintasan TV. Usap bidang jingga ke atas untuk melempar. Usapan cepat menghasilkan tenaga lebih besar. Tekan **Tengah** untuk meluruskan arah.
 - Pilih **Ayunan** pada koneksi HTTPS. Izinkan sensor, tahan bidang kalibrasi, ayunkan HP pendek ke depan, lalu lepas jari sambil tetap menggenggam HP. Kalibrasi tidak melempar bola. Ulangi gerakan untuk melempar. Jika sensor tidak terbaca dua kali, kontrol kembali ke usapan.
 - Pin yang masih berdiri tetap di tempatnya. Dalam latihan, tekan **Atur ulang pin** untuk memulai susunan baru. Saat HP belum tersambung, gunakan pengatur arah dan tenaga di layar TV.
 - Bila QR mengarah ke antarmuka jaringan yang salah, buka TV melalui alamat LAN yang benar atau tentukan PUBLIC_URL tanpa garis miring akhir.
@@ -38,6 +38,7 @@ Jika memakai reverse proxy dengan HTTPS, tentukan PUBLIC_URL sesuai alamat publi
 
 ## Pengujian
 
+- `node test/aim.js` menguji touchpad di tiga ukuran layar HP, termasuk pembatalan, dua jari, dan sinkronisasi TV.
 - `npm test` menguji langkah fisika pada beberapa tenaga, posisi pin tersisa, parit kiri dan kanan, pin bergoyang, dan penanganan gestur.
 - `npm run e2e` memerlukan server HTTP aktif pada port 5173 serta Google Chrome. Playwright membuka TV 1280 × 720 dan HP simulasi 390 × 844, membaca piksel QR, mencoba kode salah dan benar, mengirim perintah lempar dua kali, melakukan kalibrasi dengan data sintetis dan memeriksa hasil. Uji tautan QR menggunakan localhost sebagai pengganti host LAN. Gambar uji tersimpan di /tmp/senja.png dan /tmp/ponsel.png.
 - Tambahkan `/?stats` ke alamat TV untuk melihat median dan persentil ke-95 waktu antarbingkai selama lemparan terakhir serta draw call dan segitiga pada gambar terbaru. Angka 0 ms saat awal berarti belum ada sampel.

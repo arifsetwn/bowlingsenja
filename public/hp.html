@@ -49,13 +49,81 @@
           ><button class="alt" id="motion">Ayunan</button>
         </div>
         <p id="hint"></p>
-        <label for="aim">Geser untuk membidik</label>
-        <input type="range" id="aim" min="-100" max="100" value="0" />
+        <div class="aim-row">
+          <button
+            id="aim"
+            type="button"
+            role="slider"
+            aria-label="Arah lemparan"
+            aria-valuemin="-100"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            aria-orientation="horizontal"
+          >
+            <svg
+              viewBox="0 0 236 72"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M66 38 Q118 -17 170 38"
+                stroke-width="2"
+                opacity=".24"
+                stroke-dasharray="1 6"
+              />
+              <path
+                d="M32 25l-11 11 11 11m172-22 11 11-11 11"
+                stroke-width="3.5"
+              />
+              <path
+                d="M45 25 34 36l11 11m146-22 11 11-11 11"
+                opacity=".5"
+                stroke-width="3.5"
+              />
+              <g stroke-width="3.5">
+                <path d="M118 46V16" stroke-dasharray="2 7" />
+                <path d="M110 17l8-9 8 9" />
+              </g>
+              <circle
+                cx="118"
+                cy="57"
+                r="12"
+                fill="currentColor"
+                stroke="none"
+              />
+              <path
+                d="M114 55h.1m5-3h.1m2 6h.1"
+                stroke="#18304b"
+                stroke-width="3.4"
+              />
+            </svg>
+            Geser kiri atau kanan
+          </button>
+          <button
+            id="center"
+            class="alt"
+            aria-label="Kembalikan arah ke tengah"
+          >
+            <svg
+              viewBox="0 0 32 32"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <circle cx="16" cy="16" r="10" />
+              <circle cx="16" cy="16" r="3" fill="currentColor" />
+              <path d="M16 1v8m0 14v8M1 16h8m14 0h8" /></svg
+            >Tengah
+          </button>
+        </div>
         <button id="super" hidden>SUPER</button
         ><button id="pad">↑ Usap ke atas</button>
         <div class="row">
-          <button class="alt" id="center">Tengah</button
-          ><button class="alt" id="reset">Atur ulang pin</button>
+          <button class="alt" id="reset">Atur ulang pin</button>
         </div>
         <p id="warn">
           Genggam HP erat. Beri ruang di sekitar. Lepaskan jari, tetap pegang

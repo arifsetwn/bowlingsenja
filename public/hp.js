@@ -1,3 +1,4 @@
+import { aimPad } from './aim.js'
 import { balls } from './balls.js'
 import { session, title } from './session.js'
 import { Swing, swipe } from './gesture.js'
@@ -33,6 +34,9 @@ const send = (data) => {
   if (socket.readyState === 1)
     socket.send(JSON.stringify({ ...data, turn: state.turn }))
 }
+const direction = aimPad(aim, el('center'), (value) =>
+  send({ type: 'aim', aim: value }),
+)
 const join = (code) => send({ type: 'join', code })
 socket.onopen = () => {
   const code = new URLSearchParams(location.search).get('room')
@@ -133,15 +137,15 @@ socket.onmessage = ({ data }) => {
     (title(m) || (!m.left ? 'Atur ulang pin' : 'Terhubung')) +
     (m.left && !g?.over && !m.celebrating ? ' · ' + m.left + ' pin' : '')
   if (m.paused) state.busy = !calibrate
-  aim.value = m.aim * 100
+  direction.sync(m.aim)
   cancel()
 }
 function render() {
-  for (const c of document.querySelectorAll('#controls button,#aim'))
+  for (const c of document.querySelectorAll('#controls button'))
     c.disabled = !!(state.busy || press)
   if (state.paused) {
     el('motion').disabled = el('touch').disabled = !!press
-    aim.disabled = true
+    aim.disabled = el('center').disabled = true
   }
   pad.disabled = !!(state.paused && !calibrate) || !!state.busy || !state.left
   pad.textContent = state.busy
@@ -163,6 +167,7 @@ function render() {
     : 'Usap lebih cepat untuk menambah tenaga.'
 }
 function cancel() {
+  direction.cancel()
   swing.active = false
   press = null
   render()
@@ -195,21 +200,24 @@ el('motion').onclick = async () => {
   }
 }
 addEventListener('devicemotion', (e) => swing.sample(e))
-aim.oninput = () => send({ type: 'aim', aim: aim.value / 100 })
-el('center').onclick = () => {
-  aim.value = 0
-  aim.oninput()
-}
 el('reset').onclick = () => send({ type: 'reset' })
 pad.oncontextmenu = (e) => e.preventDefault()
 pad.onpointerdown = (e) => {
-  if (press || state.busy || !state.left || e.button !== 0) return
+  if (
+    press ||
+    direction.tracking ||
+    state.busy ||
+    !state.left ||
+    e.button !== 0 ||
+    !e.isPrimary
+  )
+    return
   pad.setPointerCapture(e.pointerId)
   press = {
     y: e.clientY,
     t: performance.now(),
     id: e.pointerId,
-    aim: aim.value / 100,
+    aim: direction.direction,
   }
   if (motion) swing.start()
   render()

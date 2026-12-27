@@ -59,9 +59,8 @@ try {
   for (let i = 1; i <= 20; i++) {
     const start = await hp.evaluate((i) => {
       const el = document.querySelector('#aim')
-      el.value = i
       const start = performance.timeOrigin + performance.now()
-      el.dispatchEvent(new Event('input'))
+      el.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' }))
       return start
     }, i)
     const end = await tv.evaluate(
@@ -84,7 +83,7 @@ try {
   await hp.click('#center')
   const pad = await hp.locator('#pad').boundingBox()
   async function gesture(accel, delta = 140) {
-    await hp.mouse.move(170, pad.y + 175)
+    await hp.mouse.move(170, pad.y + pad.height - 10)
     await hp.mouse.down()
     if (accel)
       await hp.evaluate(
@@ -96,7 +95,7 @@ try {
           ),
         accel,
       )
-    await hp.mouse.move(170, pad.y + 175 - delta)
+    await hp.mouse.move(170, pad.y + pad.height - 10 - delta)
     await hp.mouse.up()
   }
   await gesture(0, 0)
